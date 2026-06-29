@@ -1,4 +1,4 @@
-import type { ChatMessage } from "@/lib/chat-bus";
+import type { ChatMessage, Attachment as Att } from "@/lib/chat-bus";
 import { bus } from "@/lib/chat-bus";
 import { Download, FileText, Smile } from "lucide-react";
 import { useState } from "react";
@@ -102,7 +102,7 @@ export function Message({ msg, mine }: { msg: ChatMessage; mine: boolean }) {
   );
 }
 
-function Attachment({ a }: { a: ReturnType<typeof Object> & import("@/lib/chat-bus").Attachment }) {
+function Attachment({ a }: { a: Att }) {
   if (a.kind === "image") {
     return (
       <a href={a.dataUrl} target="_blank" rel="noreferrer" className="block">
